@@ -163,10 +163,18 @@
   @media (prefers-reduced-motion: reduce){ .pill:active, .get:active, .tile.app:active{transform:none;} }
   /* a soft lavender glow behind the logo, fading into white: warmth without losing contrast */
   body{background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(124,108,255,.16) 0%, rgba(124,108,255,0) 70%),
+    radial-gradient(ellipse 80% 70% at 50% 18%, rgba(124,108,255,.16) 0%, rgba(124,108,255,0) 70%),
     linear-gradient(#F7F6FF, #FBFBFD 55%);}
   @media (prefers-color-scheme: dark){ body{background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(124,108,255,.20) 0%, rgba(124,108,255,0) 70%), #0E1016;} }
+    radial-gradient(ellipse 80% 70% at 50% 18%, rgba(124,108,255,.20) 0%, rgba(124,108,255,0) 70%), #0E1016;} }
+  /* On wider screens, centre the content in the window so it doesn't sit in the top half */
+  @media (min-width:700px) and (min-height:600px){
+    body{justify-content:center;}
+    main{padding:48px 0;}
+    body{background-position:center;}
+  }
+  /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
+  @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
 </style>
 </head>
 <body>
