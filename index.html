@@ -48,15 +48,14 @@
     font-size:16px; font-weight:600; transition:border-color .15s, transform .1s;
   }
   .choice:hover{border-color:var(--accent); transform:translateY(-1px);}
-  .status{
-    font-size:13px; color:var(--muted); min-height:18px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  .status a{color:var(--accent); text-decoration:underline; cursor:pointer;}
-  .status .count{color:var(--accent); font-weight:700; font-size:15px;}
-  .progress-track{height:4px; background:var(--border); border-radius:2px; margin-top:10px; overflow:hidden;}
-  .progress-fill{height:100%; width:100%; background:var(--accent); border-radius:2px; transition:width 1s linear;}
   .region-note{font-size:12px; color:var(--muted); margin:-6px 0 18px; opacity:.85;}
+  .app{display:flex; align-items:center; gap:14px; text-align:left; margin-top:8px; padding:14px 16px;
+    border-radius:12px; border:1.5px solid var(--border); background:#fff; color:var(--ink); text-decoration:none;
+    transition:border-color .15s, transform .1s;}
+  .app:hover{border-color:var(--accent); transform:translateY(-1px);}
+  .app img{border-radius:10px; flex:none;}
+  .app span{font-size:15px; line-height:1.35;}
+  .app small{color:var(--muted); font-size:13px;}
 </style>
 </head>
 <body>
@@ -75,92 +74,13 @@
   </div>
   <p class="region-note">Also reaching a Russian-speaking audience across Central Asia</p>
 
-  <p class="status" id="status" aria-live="polite" aria-atomic="true"></p>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <a class="app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
+    <img src="drivevitals-icon.png?v=1" alt="" width="44" height="44">
+    <span><b>DriveVitals</b> — my Mac app<br><small>The real speed, format and health of every drive</small></span>
+  </a>
 </div>
 
-<script>
-(function () {
-  var userLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
-  var cisLanguages = ["ru", "kk", "be", "uz", "ky", "tg", "am", "az", "tk"];
-  var isCIS = cisLanguages.some(function (lang) { return userLang.startsWith(lang); });
 
-  var target = isCIS ? document.getElementById("ruLink").href : document.getElementById("enLink").href;
-
-  function numSpan(s) { return "<span class='count'>" + s + "</span>"; }
-
-  var countdownText = isCIS
-    ? function (s) { return "Переходим на русскоязычный канал через " + numSpan(s) + " сек… <a id='toggleLink'>Пауза</a>"; }
-    : function (s) { return "Taking you to the English channel in " + numSpan(s) + "s… <a id='toggleLink'>Pause</a>"; };
-
-  var pausedText = isCIS
-    ? function (s) { return "Пауза на " + numSpan(s) + " сек — <a id='toggleLink'>Продолжить</a>"; }
-    : function (s) { return "Paused at " + numSpan(s) + "s — <a id='toggleLink'>Resume</a>"; };
-
-  var TOTAL = 5;
-  var remaining = TOTAL;
-  var timer = null;
-  var paused = false;
-  var statusEl = document.getElementById("status");
-  var fillEl = document.getElementById("progressFill");
-
-  function updateFill() {
-    fillEl.style.width = Math.max(0, (remaining / TOTAL) * 100) + "%";
-  }
-
-  function attachToggle() {
-    var t = document.getElementById("toggleLink");
-    if (!t) return;
-    t.onclick = function () {
-      if (paused) {
-        paused = false;
-        showRunning();
-        timer = setInterval(tick, 1000);
-      } else {
-        paused = true;
-        clearInterval(timer);
-        showPaused();
-      }
-    };
-  }
-
-  function showRunning() {
-    statusEl.innerHTML = countdownText(remaining);
-    updateFill();
-    attachToggle();
-  }
-
-  function showPaused() {
-    statusEl.innerHTML = pausedText(remaining);
-    attachToggle();
-  }
-
-  function fireAutoRedirectEvent() {
-    if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({
-        path: isCIS ? "auto-redirect-russian" : "auto-redirect-english",
-        event: true
-      });
-    }
-  }
-
-  function tick() {
-    remaining--;
-    if (remaining <= 0) {
-      clearInterval(timer);
-      fillEl.style.width = "0%";
-      statusEl.innerHTML = isCIS ? "Переходим…" : "Redirecting…";
-      fireAutoRedirectEvent();
-      setTimeout(function () { window.location.href = target; }, 1000);
-      return;
-    }
-    showRunning();
-  }
-
-  showRunning();
-  timer = setInterval(tick, 1000);
-})();
-</script>
 
 </body>
 </html>
