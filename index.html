@@ -103,7 +103,7 @@
   footer .ig svg{vertical-align:-2px; margin-right:5px;}
   footer .lang a[aria-current]{color:var(--ink); font-weight:600;}
   html[lang="ru"] .tiles .channel.en{order:2;}
-  .tiles .app{order:3;}
+  .tiles .app{order:0;}
   .tiles > *{min-width:0;}
 
   @media (max-width:480px){
@@ -146,8 +146,21 @@
   html[lang="ru"] .pill:first-child{order:2;}
   .pill{padding:7px 16px; border-radius:999px; background:rgba(35,78,222,.10); color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; transition:background .15s;}
   .pill:hover{background:rgba(35,78,222,.18);}
-  @media (max-width:480px){ .pills{width:100%;} .pill{flex:1; text-align:center; padding:10px 0;} }
+  @media (max-width:480px){
+    .pills{width:100%;} .pill{flex:1; text-align:center; padding:10px 0;}
+    /* on phones both rows end with a full-width button line, so long Russian labels never squeeze the text */
+    .app{flex-wrap:wrap;}
+    .app .txt{flex:1 1 0;}
+    .app .get{flex:1 0 100%; display:block; text-align:center; padding:10px 0;}
+  }
   @media (prefers-color-scheme: dark){ .pill{background:rgba(110,141,255,.16);} }
+  .new{color:#BF4800; margin-right:4px;}
+  @media (prefers-color-scheme: dark){ .new{color:#FF9F0A;} }
+  /* buttons respond to a press, like iOS */
+  .pill, .get{transition:transform .12s ease, background .15s ease, filter .15s ease;}
+  .pill:active, .get:active{transform:scale(.96);}
+  .tile.app:active{transform:scale(.99);}
+  @media (prefers-reduced-motion: reduce){ .pill:active, .get:active, .tile.app:active{transform:none;} }
 </style>
 </head>
 <body>
@@ -162,6 +175,16 @@
   </header>
 
   <div class="tiles" id="tiles">
+    <a class="tile app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
+      <img src="drivevitals-icon.png?v=2" alt="" width="60" height="60">
+      <span class="txt">
+        <span class="kind"><span class="new" data-ru="Новинка">New</span> <span data-ru="Приложение для Mac">Mac app</span></span>
+        <b>DriveVitals</b>
+        <small data-ru="Реальная скорость, формат и состояние каждого диска.">The real speed, format and health of every drive.</small>
+      </span>
+      <span class="get" data-ru="Загрузить">Get</span>
+    </a>
+
     <div class="tile yt">
       <svg class="yticon" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="14" fill="var(--yt)"/><path d="M24 19v22l18-11z" fill="#fff"/></svg>
       <span class="txt">
@@ -174,16 +197,7 @@
         <a class="pill" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">Русский</a>
       </span>
     </div>
-    <a class="tile app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
-      <img src="drivevitals-icon.png?v=2" alt="" width="60" height="60">
-      <span class="txt">
-        <span class="kind" data-ru="Приложение для Mac">Mac app</span>
-        <b>DriveVitals</b>
-        <small data-ru="Реальная скорость, формат и состояние каждого диска.">The real speed, format and health of every drive.</small>
-      </span>
-      <span class="get" data-ru="Загрузить">Get</span>
-    </a>
-  </div>
+ </div>
 
   <footer>
     <span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</span>
