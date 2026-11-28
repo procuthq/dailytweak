@@ -82,9 +82,9 @@
   .tile:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
   a:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
 
-  .channel{padding:22px 22px 20px;}
-  .channel svg{display:block; margin-bottom:18px;}
-  .channel b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .group{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 14px; font-size:14px; font-weight:600; color:var(--muted);}
+  .channel{padding:22px 22px 20px; text-align:center;}
+  .channel b{display:block; font-size:22px; font-weight:600; letter-spacing:-.015em;}
   .channel small{display:block; margin-top:4px; font-size:14px; color:var(--muted);}
 
   .app{grid-column:1 / -1; display:flex; align-items:center; gap:16px; padding:18px 20px;}
@@ -99,12 +99,19 @@
   footer a{color:var(--muted); text-decoration:none;}
   footer a:hover{color:var(--accent);}
   footer .sep{margin:0 8px; opacity:.5;}
+  footer .ig{margin-right:8px; color:var(--ink);}
+  footer .ig svg{vertical-align:-2px; margin-right:5px;}
+  footer .lang a[aria-current]{color:var(--ink); font-weight:600;}
+  html[lang="ru"] .tiles .channel.en{order:2;}
+  .tiles .app{order:3;}
+  .tiles > *{min-width:0;}
 
   @media (max-width:480px){
-    .tiles{grid-template-columns:1fr;}
-    .channel{display:flex; align-items:center; gap:14px; padding:18px 20px;}
-    .channel svg{margin:0;}
+    .tiles{grid-template-columns:1fr 1fr;}
+    .app{grid-column:1 / -1;}
+    .channel{padding:18px 20px;}
     .lede{font-size:16px;}
+    .get{display:none;}
   }
   @media (prefers-reduced-motion: reduce){ .tile{transition:none;} .tile:hover{transform:none;} }
 
@@ -116,6 +123,7 @@
     .tagline::before{animation:tick .25s .35s ease-out both;}
     .tagline::after{animation:tick .25s 1s ease-out both;}
     .lede{animation:rise .6s .55s cubic-bezier(.2,.7,.2,1) both;}
+    .group{animation:fade .5s .65s ease both;}
     .tile{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;}
     .tile:nth-child(1){animation-delay:.7s;}
     .tile:nth-child(2){animation-delay:.8s;}
@@ -138,33 +146,54 @@
       <img class="wm-dark" src="wordmark-dark.png?v=1" width="400" height="68" alt="DailyTweak">
     </h1>
     <p class="tagline">TESTED · TWEAKED · RATED</p>
-    <p class="lede">AI, apps, software &amp; electronics,<br>tested like an engineer.</p>
+    <p class="lede" data-ru="ИИ, приложения, софт и электроника.<br>Тестируем по-инженерному.">AI, apps, software &amp; electronics,<br>tested like an engineer.</p>
   </header>
 
-  <div class="tiles">
-    <a class="tile channel" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">
-      <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg>
-      <span><b>Watch in English</b><small>YouTube · @DailyTweak</small></span>
+  <p class="group"><svg width="23" height="16" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg><span data-ru="Смотреть на YouTube">Watch on YouTube</span></p>
+  <div class="tiles" id="tiles">
+    <a class="tile channel en" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">
+      <b>English</b><small>@DailyTweak</small>
     </a>
     <a class="tile channel" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">
-      <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg>
-      <span><b>Смотреть на русском</b><small>YouTube · @DailyTweakRus</small></span>
+      <b>Русский</b><small>@DailyTweakRus</small>
     </a>
     <a class="tile app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
       <img src="drivevitals-icon.png?v=2" alt="" width="60" height="60">
       <span class="txt">
-        <span class="kind">Mac app</span>
+        <span class="kind" data-ru="Приложение для Mac">Mac app</span>
         <b>DriveVitals</b>
-        <small>The real speed, format and health of every drive.</small>
+        <small data-ru="Реальная скорость, формат и состояние каждого диска.">The real speed, format and health of every drive.</small>
       </span>
-      <span class="get">Get</span>
+      <span class="get" data-ru="Загрузить">Get</span>
     </a>
   </div>
 
   <footer>
-    <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english">Instagram</a><span class="sep">·</span><a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian">Instagram RU</a><span class="sep">·</span><a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact">contact@dailytweak.com</a><br>
-    © 2026 DailyTweak
+    <span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</span>
+    <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english">English</a><span class="sep">·</span><a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian">Русский</a><br>
+    <a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact">contact@dailytweak.com</a><br>
+    <span class="lang"><a href="#" data-set="en">EN</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">RU</a></span><span class="sep">·</span>© 2026 DailyTweak
   </footer>
 </main>
+<script>
+// Russian for Russian-language browsers, with a manual switch that is remembered.
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-ru]'));
+  els.forEach(function(e){ e.setAttribute('data-en', e.innerHTML); });
+  function set(l){
+    document.documentElement.lang=l;
+    els.forEach(function(e){ e.innerHTML=e.getAttribute(l==='ru'?'data-ru':'data-en'); });
+    [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
+      if(a.getAttribute('data-set')===l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var saved=null; try{ saved=localStorage.getItem('dt-lang'); }catch(e){}
+  var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+  set(saved || (/^(ru|kk|uz|ky|tg|be)/i.test(nav)?'ru':'en'));
+  [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
+    a.addEventListener('click',function(ev){ ev.preventDefault(); var l=a.getAttribute('data-set'); set(l); try{ localStorage.setItem('dt-lang',l); }catch(e){} });
+  });
+})();
+</script>
 </body>
 </html>
