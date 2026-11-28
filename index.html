@@ -111,7 +111,6 @@
     .app{grid-column:1 / -1;}
     .channel{padding:18px 20px;}
     .lede{font-size:16px;}
-    .get{display:none;}
   }
   @media (prefers-reduced-motion: reduce){ .tile{transition:none;} .tile:hover{transform:none;} }
 
@@ -136,6 +135,19 @@
   @keyframes tick{from{opacity:0; transform:scaleY(0);} to{opacity:1; transform:none;}}
   @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
   @keyframes fade{from{opacity:0;} to{opacity:1;}}
+  .yt{grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:18px 20px;}
+  .yt:hover{transform:none; box-shadow:var(--shadow);}
+  .yticon{flex:none; border-radius:14px; box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .yt .txt{flex:1; min-width:140px;}
+  .yt .kind{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px;}
+  .yt b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .yt small{display:block; margin-top:3px; font-size:14px; color:var(--muted);}
+  .pills{display:flex; gap:8px;}
+  html[lang="ru"] .pill:first-child{order:2;}
+  .pill{padding:7px 16px; border-radius:999px; background:rgba(35,78,222,.10); color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; transition:background .15s;}
+  .pill:hover{background:rgba(35,78,222,.18);}
+  @media (max-width:480px){ .pills{width:100%;} .pill{flex:1; text-align:center; padding:10px 0;} }
+  @media (prefers-color-scheme: dark){ .pill{background:rgba(110,141,255,.16);} }
 </style>
 </head>
 <body>
@@ -149,14 +161,19 @@
     <p class="lede" data-ru="ИИ, приложения, софт и электроника.<br>Тестируем по-инженерному.">AI, apps, software &amp; electronics,<br>tested like an engineer.</p>
   </header>
 
-  <p class="group"><svg width="23" height="16" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg><span data-ru="Смотреть на YouTube">Watch on YouTube</span></p>
   <div class="tiles" id="tiles">
-    <a class="tile channel en" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">
-      <b>English</b><small>@DailyTweak</small>
-    </a>
-    <a class="tile channel" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">
-      <b>Русский</b><small>@DailyTweakRus</small>
-    </a>
+    <div class="tile yt">
+      <svg class="yticon" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="14" fill="var(--yt)"/><path d="M24 19v22l18-11z" fill="#fff"/></svg>
+      <span class="txt">
+        <span class="kind">YouTube</span>
+        <b>DailyTweak</b>
+        <small data-ru="Обзоры на двух языках.">Reviews in two languages.</small>
+      </span>
+      <span class="pills">
+        <a class="pill" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">English</a>
+        <a class="pill" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">Русский</a>
+      </span>
+    </div>
     <a class="tile app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
       <img src="drivevitals-icon.png?v=2" alt="" width="60" height="60">
       <span class="txt">
@@ -171,7 +188,7 @@
   <footer>
     <span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</span>
     <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english">English</a><span class="sep">·</span><a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian">Русский</a><br>
-    <a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact">contact@dailytweak.com</a><br>
+    <a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>contact@dailytweak.com</a><br>
     <span class="lang"><a href="#" data-set="en">EN</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">RU</a></span><span class="sep">·</span>© 2026 DailyTweak
   </footer>
 </main>
