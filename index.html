@@ -5,109 +5,144 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DailyTweak: app, software &amp; electronics reviews</title>
-<meta name="description" content="App, software and electronics reviews, tested like an engineer. Watch DailyTweak on YouTube in English or Russian.">
+<meta name="description" content="AI, apps, software and electronics, tested like an engineer. Watch DailyTweak on YouTube in English or Russian.">
 <link rel="canonical" href="https://dailytweak.com/">
-<meta name="theme-color" content="#F2F4F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12151C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1016" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png?v=3">
 <meta property="og:site_name" content="DailyTweak">
 <meta property="og:title" content="DailyTweak">
-<meta property="og:description" content="App, software &amp; electronics reviews, tested like an engineer.">
+<meta property="og:description" content="AI, apps, software &amp; electronics, tested like an engineer.">
 <meta property="og:url" content="https://dailytweak.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dailytweak.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DailyTweak: app, software and electronics reviews">
+<meta property="og:image:alt" content="DailyTweak: tested, tweaked, rated">
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://dailytweak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   :root{
-    --bg:#F2F4F7; --grid:#E0E4EB; --ink:#161A23;
-    --accent:#234EDE; --muted:#5E6677; --card:#FAFAFC; --border:#D2D7E0; --btn:#fff;
+    --bg:#FBFBFD; --grid:rgba(35,78,222,.07); --ink:#161A23; --muted:#6B7282;
+    --accent:#234EDE; --tile:#FFFFFF; --line:rgba(22,26,35,.08);
+    --shadow:0 1px 2px rgba(22,26,35,.04), 0 8px 24px rgba(22,26,35,.06);
+    --shadow-hover:0 2px 4px rgba(22,26,35,.05), 0 14px 36px rgba(22,26,35,.10);
     --yt:#FF0033;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#12151C; --grid:#1C212B; --ink:#EEF1F6;
-      --accent:#6E8DFF; --muted:#9AA3B5; --card:#181C25; --border:#2C3240; --btn:#1F2430;
+      --bg:#0E1016; --grid:rgba(110,141,255,.07); --ink:#EEF1F6; --muted:#9AA3B5;
+      --accent:#6E8DFF; --tile:#171A22; --line:rgba(255,255,255,.08);
+      --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-hover:0 10px 30px rgba(0,0,0,.45);
     }
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;min-height:100%;}
+  html,body{margin:0;}
   body{
-    background-color:var(--bg);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  /* the brand grid, faded so it frames the wordmark instead of filling the page */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
     background-size:48px 48px;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:100vh; padding:32px 0;
+    -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 22%,#000 0%,transparent 75%);
+            mask-image:radial-gradient(ellipse 70% 55% at 50% 22%,#000 0%,transparent 75%);
   }
-  main.card{
-    max-width:480px; width:90%;
-    background:var(--card); border:1px solid var(--border); border-radius:18px;
-    padding:40px 36px 28px; text-align:center;
-    box-shadow:0 1px 3px rgba(20,24,32,.06);
+  main{width:min(560px,calc(100% - 40px)); padding:clamp(56px,11vh,120px) 0 40px;}
+
+  header{text-align:center; margin-bottom:clamp(40px,7vh,64px);}
+  h1{margin:0; line-height:0;}
+  h1 img{width:min(400px,78vw); height:auto;}
+  .wm-dark{display:none;}
+  @media (prefers-color-scheme: dark){ .wm-light{display:none;} .wm-dark{display:inline;} }
+  .tagline{
+    display:inline-block; margin:22px 0 0; padding:0 2px 10px;
+    font:600 13px/1 var(--mono); letter-spacing:.32em; color:var(--ink);
+    border-bottom:1.5px solid var(--accent); position:relative;
   }
-  h1.wordmark{font-size:34px; font-weight:800; letter-spacing:-.5px; margin:0 0 6px; line-height:1.1;}
-  h1.wordmark span{color:var(--accent);}
-  .sub{color:var(--muted); font-size:14px; margin:0 0 28px;}
-  .choices{display:flex; flex-direction:column; gap:12px; margin-bottom:22px;}
-  .choice, .app{
-    display:flex; align-items:center; border-radius:12px; border:1.5px solid var(--border);
-    background:var(--btn); color:var(--ink); text-decoration:none;
-    transition:border-color .15s, transform .1s;
+  .tagline::before,.tagline::after{content:""; position:absolute; bottom:-5px; width:1.5px; height:10px; background:var(--accent);}
+  .tagline::before{left:0;} .tagline::after{right:0;}
+  .lede{margin:18px 0 0; font-size:17px; line-height:1.45; color:var(--muted);}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .tile{
+    display:block; text-decoration:none; color:var(--ink);
+    background:var(--tile); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
+    transition:box-shadow .2s, transform .2s;
   }
-  .choice{justify-content:center; gap:10px; padding:14px 18px; font-size:16px; font-weight:600;}
-  .choice svg{flex:none;}
-  .app{gap:14px; text-align:left; padding:14px 16px;}
-  .app img{border-radius:10px; flex:none;}
-  .app span{font-size:15px; line-height:1.35;}
-  .app small{color:var(--muted); font-size:13px;}
-  .tag{display:inline-block; margin-left:6px; padding:1px 7px; border-radius:6px; font-size:11px; font-weight:600;
-    color:var(--muted); border:1px solid var(--border); vertical-align:2px;}
-  .choice:hover, .app:hover{border-color:var(--accent); transform:translateY(-1px);}
-  a:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
-  .foot{margin-top:24px; font-size:13px; color:var(--muted); line-height:1.8;}
-  .foot a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--border);}
-  .foot a:hover{color:var(--accent); border-color:var(--accent);}
-  @media (prefers-reduced-motion: reduce){ .choice, .app{transition:none;} .choice:hover, .app:hover{transform:none;} }
+  .tile:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  a:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  .channel{padding:22px 22px 20px;}
+  .channel svg{display:block; margin-bottom:18px;}
+  .channel b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .channel small{display:block; margin-top:4px; font-size:14px; color:var(--muted);}
+
+  .app{grid-column:1 / -1; display:flex; align-items:center; gap:16px; padding:18px 20px;}
+  .app img{flex:none; border-radius:14px; box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .app .txt{flex:1; min-width:0;}
+  .app .kind{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px;}
+  .app b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .app small{display:block; margin-top:3px; font-size:14px; line-height:1.35; color:var(--muted);}
+  .get{flex:none; padding:7px 18px; border-radius:999px; background:var(--accent); color:#fff; font-size:14px; font-weight:600;}
+
+  footer{margin-top:44px; text-align:center; font-size:13px; line-height:2; color:var(--muted);}
+  footer a{color:var(--muted); text-decoration:none;}
+  footer a:hover{color:var(--accent);}
+  footer .sep{margin:0 8px; opacity:.5;}
+
+  @media (max-width:480px){
+    .tiles{grid-template-columns:1fr;}
+    .channel{display:flex; align-items:center; gap:14px; padding:18px 20px;}
+    .channel svg{margin:0;}
+    .lede{font-size:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .tile{transition:none;} .tile:hover{transform:none;} }
 </style>
 </head>
 <body>
+<main>
+  <header>
+    <h1>
+      <img class="wm-light" src="wordmark.png?v=1" width="400" height="68" alt="DailyTweak">
+      <img class="wm-dark" src="wordmark-dark.png?v=1" width="400" height="68" alt="DailyTweak">
+    </h1>
+    <p class="tagline">TESTED · TWEAKED · RATED</p>
+    <p class="lede">AI, apps, software &amp; electronics,<br>tested like an engineer.</p>
+  </header>
 
-<main class="card">
-  <h1 class="wordmark">Daily<span>Tweak</span></h1>
-  <p class="sub">App, software &amp; electronics reviews, tested like an engineer.</p>
-
-  <div class="choices">
-    <a class="choice" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">
-      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="var(--yt)"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>
-      Watch in English
+  <div class="tiles">
+    <a class="tile channel" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-english">
+      <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg>
+      <span><b>Watch in English</b><small>YouTube · @DailyTweak</small></span>
     </a>
-    <a class="choice" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">
-      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="var(--yt)"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>
-      Смотреть на русском
+    <a class="tile channel" href="https://www.youtube.com/@DailyTweakRus" lang="ru" data-goatcounter-click="watch-russian">
+      <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--yt)"/><path d="M13.5 7v10l9-5z" fill="#fff"/></svg>
+      <span><b>Смотреть на русском</b><small>YouTube · @DailyTweakRus</small></span>
+    </a>
+    <a class="tile app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
+      <img src="drivevitals-icon.png?v=2" alt="" width="60" height="60">
+      <span class="txt">
+        <span class="kind">Mac app</span>
+        <b>DriveVitals</b>
+        <small>The real speed, format and health of every drive.</small>
+      </span>
+      <span class="get">Get</span>
     </a>
   </div>
 
-  <a class="app" href="https://drivevitals.app" data-goatcounter-click="drivevitals">
-    <img src="drivevitals-icon.png?v=2" alt="" width="44" height="44">
-    <span><b>DriveVitals</b><span class="tag">Mac app</span><br><small>The real speed, format and health of every drive</small></span>
-  </a>
-
-  <p class="foot">
-    Instagram: <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english">English</a> ·
-    <a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian">Русский</a><br>
-    Brands &amp; partnerships: <a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact">contact@dailytweak.com</a>
-  </p>
+  <footer>
+    <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english">Instagram</a><span class="sep">·</span><a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian">Instagram RU</a><span class="sep">·</span><a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact">contact@dailytweak.com</a><br>
+    © 2026 DailyTweak
+  </footer>
 </main>
-
 </body>
 </html>
