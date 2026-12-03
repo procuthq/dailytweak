@@ -99,9 +99,8 @@
   footer a{color:var(--muted); text-decoration:none;}
   footer a:hover{color:var(--accent);}
   footer .sep{margin:0 8px; opacity:.5;}
-  footer .ig{margin-right:8px; color:var(--ink);}
   footer .ig svg{vertical-align:-2px; margin-right:5px;}
-  footer .lang a[aria-current]{color:var(--ink); font-weight:600;}
+  footer .lang a[aria-current]{color:var(--ink);}
   html[lang="ru"] .tiles .channel.en{order:2;}
   .tiles .app{order:0;}
   .tiles > *{min-width:0;}
@@ -214,10 +213,8 @@
  </div>
 
   <footer>
-    <span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</span>
-    <a href="https://www.instagram.com/dailytweak.eng/" data-goatcounter-click="instagram-english" data-goatcounter-title="Instagram English">English</a><span class="sep">·</span><a href="https://www.instagram.com/dailytweak.rus/" lang="ru" data-goatcounter-click="instagram-russian" data-goatcounter-title="Instagram Russian">Русский</a><br>
-    <a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact" data-goatcounter-title="Email contact"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>contact@dailytweak.com</a><br>
-    <span class="lang"><a href="#" data-set="en">EN</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">RU</a></span><span class="sep">·</span>© 2026 DailyTweak
+    <a class="ig" href="https://www.instagram.com/dailytweak.eng/" data-href-en="https://www.instagram.com/dailytweak.eng/" data-href-ru="https://www.instagram.com/dailytweak.rus/" data-goatcounter-click="instagram-english" data-goatcounter-title="Instagram English"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a><span class="sep">·</span><a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact" data-goatcounter-title="Email contact"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>contact@dailytweak.com</a><br>
+    <span class="lang"><a href="#" data-set="en">English</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">Русский</a></span><span class="sep">·</span>© 2026 DailyTweak
   </footer>
 </main>
 <script>
@@ -227,6 +224,11 @@
   els.forEach(function(e){ e.setAttribute('data-en', e.innerHTML); });
   function set(l){
     document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('[data-href-en]'),function(x){
+      x.href=x.getAttribute(l==='ru'?'data-href-ru':'data-href-en');
+      x.setAttribute('data-goatcounter-click', l==='ru'?'instagram-russian':'instagram-english');
+      x.setAttribute('data-goatcounter-title', l==='ru'?'Instagram Russian':'Instagram English');
+    });
     els.forEach(function(e){ e.innerHTML=e.getAttribute(l==='ru'?'data-ru':'data-en'); });
     [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
       if(a.getAttribute('data-set')===l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
