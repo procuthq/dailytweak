@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DailyTweak: app, software &amp; electronics reviews</title>
-<meta name="description" content="AI, apps, software and electronics, tested like an engineer. Watch DailyTweak on YouTube in English or Russian.">
+<title>DailyTweak: Mac, tested like an engineer</title>
+<meta name="description" content="Mac, tested like an engineer. Real benchmarks and real setups, not spec sheets. Watch DailyTweak on YouTube.">
 <link rel="canonical" href="https://dailytweak.com/">
 <meta name="theme-color" content="#F7F6FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1016" media="(prefers-color-scheme: dark)">
@@ -15,13 +15,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png?v=4">
 <meta property="og:site_name" content="DailyTweak">
 <meta property="og:title" content="DailyTweak">
-<meta property="og:description" content="AI, apps, software &amp; electronics, tested like an engineer.">
+<meta property="og:description" content="Mac, tested like an engineer.">
 <meta property="og:url" content="https://dailytweak.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://dailytweak.com/og-image.png">
+<meta property="og:image" content="https://dailytweak.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DailyTweak: tested, tweaked, rated">
+<meta property="og:image:alt" content="DailyTweak: Mac, tested like an engineer">
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://dailytweak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
@@ -72,6 +72,7 @@
   .tagline::before,.tagline::after{content:""; position:absolute; bottom:-5px; width:1.5px; height:10px; background:var(--accent);}
   .tagline::before{left:0;} .tagline::after{right:0;}
   .lede{margin:18px 0 0; font-size:17px; line-height:1.45; color:var(--muted);}
+  .tagline.promise{font:600 22px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif; letter-spacing:-.015em; padding-bottom:12px;}
 
   .tiles{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
   .tile{
@@ -174,6 +175,15 @@
   }
   /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
   @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
+  /* 10/10 pass: plain background, no haze, faint grid only */
+  html,body{background:var(--bg) !important; background-image:none !important;}
+  body::before{opacity:.45;}
+  .tagline.promise{background:none; padding-bottom:0; font-size:24px; animation:fade .6s .25s ease both;}
+  .tagline.promise::before,.tagline.promise::after{display:none;}
+  header{margin-bottom:clamp(36px,6vh,56px);}
+  h1{margin-bottom:6px;}
+  .tile.app{flex-wrap:wrap;}
+  .shot{flex-basis:100%; width:100%; margin-top:18px; border-radius:14px; box-shadow:0 1px 2px rgba(22,26,35,.06),0 10px 30px rgba(22,26,35,.12); display:block; height:auto;}
 </style>
 </head>
 <body>
@@ -183,8 +193,7 @@
       <img class="wm-light" src="wordmark.svg?v=2" width="400" height="68" alt="DailyTweak">
       <img class="wm-dark" src="wordmark-dark.svg?v=2" width="400" height="68" alt="DailyTweak">
     </h1>
-    <p class="tagline">TESTED · TWEAKED · RATED</p>
-    <p class="lede" data-ru="ИИ, приложения, софт и электроника.<br>Тестируем по-инженерному.">AI, apps, software &amp; electronics,<br>tested like an engineer.</p>
+        <p class="tagline promise" data-ru="Тестируем Mac по-инженерному.">Mac, tested like an engineer.</p>
   </header>
 
   <div class="tiles" id="tiles">
@@ -196,13 +205,14 @@
         <small data-ru="Реальная скорость, формат и состояние каждого диска.">The real speed, format and health of every drive.</small>
       </span>
       <span class="get" data-ru="Загрузить">Get</span>
+      <img class="shot" src="drivevitals-shot.png" alt="DriveVitals showing a slow USB 2.0 connection" width="752" height="394">
     </a>
 
     <div class="tile yt">
       <svg class="yticon" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="14" fill="var(--yt)"/><path d="M24 19v22l18-11z" fill="#fff"/></svg>
       <span class="txt">
         <span class="kind">YouTube</span>
-        <b>DailyTweak</b>
+        <b>@DailyTweak</b>
         <small data-ru="Обзоры на двух языках.">Reviews in two languages.</small>
       </span>
       <span class="pills">
