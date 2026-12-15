@@ -175,11 +175,9 @@
   }
   /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
   @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
-  /* 10/10 pass: plain background, no haze, faint grid only */
-  html,body{background:var(--bg) !important; background-image:none !important;}
+  /* Same look as the YouTube and LinkedIn banners: lavender glow behind the wordmark, ruler under the promise */
   body::before{opacity:.45;}
-  .tagline.promise{background:none; padding-bottom:0; font-size:24px; animation:fade .6s .25s ease both;}
-  .tagline.promise::before,.tagline.promise::after{display:none;}
+  .tagline.promise{font-size:24px; animation:fade .6s .25s ease both;}
   header{margin-bottom:clamp(36px,6vh,56px);}
   h1{margin-bottom:6px;}
   .tile.app{flex-wrap:wrap;}
