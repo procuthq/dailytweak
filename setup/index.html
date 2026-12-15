@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- © 2026 Darkhan Shalgynbayev / DailyTweak. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My setup · DailyTweak</title>
+<meta name="description" content="Every piece of gear I use to make DailyTweak, with links.">
+<link rel="canonical" href="https://dailytweak.com/setup/">
+<meta name="theme-color" content="#F7F6FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png?v=4">
+<meta property="og:site_name" content="DailyTweak">
+<meta property="og:title" content="My setup · DailyTweak">
+<meta property="og:description" content="Mac, tested like an engineer.">
+<meta property="og:url" content="https://dailytweak.com/setup/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dailytweak.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DailyTweak: Mac, tested like an engineer">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://dailytweak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{
+    --bg:#FBFBFD; --grid:rgba(35,78,222,.07); --ink:#161A23; --muted:#6B7282;
+    --accent:#234EDE; --tile:#FFFFFF; --line:rgba(22,26,35,.08);
+    --shadow:0 1px 2px rgba(22,26,35,.04), 0 8px 24px rgba(22,26,35,.06);
+    --shadow-hover:0 2px 4px rgba(22,26,35,.05), 0 14px 36px rgba(22,26,35,.10);
+    --yt:#FF0033;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1016; --grid:rgba(110,141,255,.07); --ink:#EEF1F6; --muted:#9AA3B5;
+      --accent:#6E8DFF; --tile:#171A22; --line:rgba(255,255,255,.08);
+      --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-hover:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  /* the brand grid, faded so it frames the wordmark instead of filling the page */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 22%,#000 0%,transparent 75%);
+            mask-image:radial-gradient(ellipse 70% 55% at 50% 22%,#000 0%,transparent 75%);
+  }
+  main{width:min(560px,calc(100% - 40px)); padding:clamp(56px,11vh,120px) 0 40px;}
+
+  header{text-align:center; margin-bottom:clamp(40px,7vh,64px);}
+  h1{margin:0; line-height:0;}
+  h1 img{width:min(400px,78vw); height:auto;}
+  .wm-dark{display:none;}
+  @media (prefers-color-scheme: dark){ .wm-light{display:none;} .wm-dark{display:inline;} }
+  .tagline{
+    display:inline-block; margin:22px 0 0; padding:0 2px 10px;
+    font:600 13px/1 var(--mono); letter-spacing:.32em; color:var(--ink);
+    background:linear-gradient(var(--accent),var(--accent)) left bottom / 100% 1.5px no-repeat;
+    position:relative;
+  }
+  .tagline::before,.tagline::after{content:""; position:absolute; bottom:-5px; width:1.5px; height:10px; background:var(--accent);}
+  .tagline::before{left:0;} .tagline::after{right:0;}
+  .lede{margin:18px 0 0; font-size:17px; line-height:1.45; color:var(--muted);}
+  .tagline.promise{font:600 22px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif; letter-spacing:-.015em; padding-bottom:12px;}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .tile{
+    display:block; text-decoration:none; color:var(--ink);
+    background:var(--tile); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .tile:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  a:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  .group{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 14px; font-size:14px; font-weight:600; color:var(--muted);}
+  .channel{padding:22px 22px 20px; text-align:center;}
+  .channel b{display:block; font-size:22px; font-weight:600; letter-spacing:-.015em;}
+  .channel small{display:block; margin-top:4px; font-size:14px; color:var(--muted);}
+
+  .app{grid-column:1 / -1; display:flex; align-items:center; gap:16px; padding:18px 20px;}
+  .app img{flex:none; border-radius:14px; box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .app .txt{flex:1; min-width:0;}
+  .app .kind{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px;}
+  .app b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .app small{display:block; margin-top:3px; font-size:14px; line-height:1.35; color:var(--muted);}
+  .get{flex:none; padding:7px 18px; border-radius:999px; background:var(--accent); color:#fff; font-size:14px; font-weight:600;}
+
+  footer{margin-top:44px; text-align:center; font-size:13px; line-height:2; color:var(--muted);}
+  footer a{color:var(--muted); text-decoration:none;}
+  footer a:hover{color:var(--accent);}
+  footer .sep{margin:0 8px; opacity:.5;}
+  footer .ig svg{vertical-align:-2px; margin-right:5px;}
+  footer .lang a[aria-current]{color:var(--ink);}
+  html[lang="ru"] .tiles .channel.en{order:2;}
+  .tiles .app{order:0;}
+  .tiles > *{min-width:0;}
+
+  @media (max-width:480px){
+    .tiles{grid-template-columns:1fr 1fr;}
+    .app{grid-column:1 / -1;}
+    .channel{padding:18px 20px;}
+    .lede{font-size:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .tile{transition:none;} .tile:hover{transform:none;} }
+
+  /* One opening moment: the logo comes into focus, the blue rule measures out
+     like a test result, then the choices arrive. Skipped for reduced motion. */
+  @media (prefers-reduced-motion: no-preference){
+    h1 img{animation:focus .8s cubic-bezier(.2,.7,.2,1) both;}
+    .tagline{animation:measure .7s .35s cubic-bezier(.65,0,.25,1) both, fade .5s .3s ease both;}
+    .tagline::before{animation:tick .25s .35s ease-out both;}
+    .tagline::after{animation:tick .25s 1s ease-out both;}
+    .lede{animation:rise .6s .55s cubic-bezier(.2,.7,.2,1) both;}
+    .group{animation:fade .5s .65s ease both;}
+    .tile{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;}
+    .tile:nth-child(1){animation-delay:.7s;}
+    .tile:nth-child(2){animation-delay:.8s;}
+    .tile:nth-child(3){animation-delay:.9s;}
+    footer{animation:fade .6s 1.1s ease both;}
+    .tile:hover .get{filter:brightness(1.1);}
+  }
+  @keyframes focus{from{opacity:0; filter:blur(10px); transform:scale(.98);} to{opacity:1; filter:none; transform:none;}}
+  @keyframes measure{from{background-size:0 1.5px;} to{background-size:100% 1.5px;}}
+  @keyframes tick{from{opacity:0; transform:scaleY(0);} to{opacity:1; transform:none;}}
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+  @keyframes fade{from{opacity:0;} to{opacity:1;}}
+  .yt{grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:18px 20px;}
+  .yt:hover{transform:none; box-shadow:var(--shadow);}
+  .yticon{flex:none; border-radius:14px; box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .yt .txt{flex:1; min-width:140px;}
+  .yt .kind{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px;}
+  .yt b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .yt small{display:block; margin-top:3px; font-size:14px; color:var(--muted);}
+  .pills{display:flex; gap:8px;}
+  html[lang="ru"] .pill:first-child{order:2;}
+  .pill{padding:7px 16px; border-radius:999px; background:rgba(35,78,222,.10); color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; transition:background .15s;}
+  .pill:hover{background:rgba(35,78,222,.18);}
+  @media (max-width:480px){
+    .pills{width:100%;} .pill{flex:1; text-align:center; padding:10px 0;}
+    /* on phones both rows end with a full-width button line, so long Russian labels never squeeze the text */
+    .app{flex-wrap:wrap;}
+    .app .txt{flex:1 1 0;}
+    .app .get{flex:1 0 100%; display:block; text-align:center; padding:10px 0;}
+  }
+  @media (prefers-color-scheme: dark){ .pill{background:rgba(110,141,255,.16);} }
+  .new{color:#BF4800; margin-right:4px;}
+  @media (prefers-color-scheme: dark){ .new{color:#FF9F0A;} }
+  /* buttons respond to a press, like iOS */
+  .pill, .get{transition:transform .12s ease, background .15s ease, filter .15s ease;}
+  .pill:active, .get:active{transform:scale(.96);}
+  .tile.app:active{transform:scale(.99);}
+  @media (prefers-reduced-motion: reduce){ .pill:active, .get:active, .tile.app:active{transform:none;} }
+  /* a soft lavender glow behind the logo, fading into white: warmth without losing contrast */
+  body{background:
+    radial-gradient(ellipse 80% 70% at 50% 18%, rgba(124,108,255,.16) 0%, rgba(124,108,255,0) 70%),
+    linear-gradient(#F7F6FF, #FBFBFD 55%);}
+  @media (prefers-color-scheme: dark){ body{background:
+    radial-gradient(ellipse 80% 70% at 50% 18%, rgba(124,108,255,.20) 0%, rgba(124,108,255,0) 70%), #0E1016;} }
+  /* On wider screens, centre the content in the window so it doesn't sit in the top half */
+  @media (min-width:700px) and (min-height:600px){
+    body{justify-content:center;}
+    main{padding:48px 0;}
+    body{background-position:center;}
+  }
+  /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
+  @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
+  /* Same look as the YouTube and LinkedIn banners: lavender glow behind the wordmark, ruler under the promise */
+  body::before{opacity:.45;}
+  .tagline.promise{font-size:24px; animation:fade .6s .25s ease both;}
+  header{margin-bottom:clamp(36px,6vh,56px);}
+  h1{margin-bottom:6px;}
+  .tile.app{flex-wrap:wrap;}
+  .shot{flex-basis:100%; width:100%; margin-top:18px; border-radius:14px; box-shadow:0 1px 2px rgba(22,26,35,.06),0 10px 30px rgba(22,26,35,.12); display:block; height:auto;}
+  .prod{grid-column:1 / -1; display:flex; align-items:center; gap:16px; padding:16px 20px;}
+  .prod img{flex:none; width:64px; height:64px; border-radius:14px; object-fit:cover;}
+  .prod .txt{flex:1; min-width:0;}
+  .prod .kind{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px;}
+  .prod b{display:block; font-size:19px; font-weight:600; letter-spacing:-.01em;}
+  .prod small{display:block; margin-top:3px; font-size:14px; line-height:1.35; color:var(--muted);}
+  .home{color:inherit; text-decoration:none;}
+  .disclose{margin:22px 0 0; text-align:center; font-size:12px; line-height:1.5; color:var(--muted);}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>
+      <a class="home" href="/" aria-label="DailyTweak home">
+      <img class="wm-light" src="/wordmark.svg?v=2" width="400" height="68" alt="DailyTweak">
+      <img class="wm-dark" src="/wordmark-dark.svg?v=2" width="400" height="68" alt="DailyTweak">
+      </a>
+    </h1>
+        <p class="tagline promise" data-ru="Мой сетап">My setup</p>
+  </header>
+
+  <div class="tiles" id="tiles">
+    <a class="tile prod" href="https://amzn.to/3TpvEfj" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-ulanzi-h28" data-goatcounter-title="Setup: Ulanzi H28">
+      <img src="/setup/ulanzi-h28.jpg?v=1" alt="" width="64" height="64">
+      <span class="txt">
+        <span class="kind" data-ru="Крепление">Mount</span>
+        <b>Ulanzi H28</b>
+        <small data-ru="Маленькая металлическая шаровая голова, держит 2,5 кг.">Tiny metal ball head that holds 2.5 kg.</small>
+      </span>
+      <span class="get">Amazon</span>
+    </a>
+  </div>
+
+  <p class="disclose" data-ru="Ссылки партнёрские: как участник программы Amazon Associates я получаю доход с покупок по ним, для вас цена не меняется.">Links are affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+
+  <footer>
+    <a class="ig" href="https://www.instagram.com/dailytweak.eng/" data-href-en="https://www.instagram.com/dailytweak.eng/" data-href-ru="https://www.instagram.com/dailytweak.rus/" data-goatcounter-click="instagram-english" data-goatcounter-title="Instagram English"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a><span class="sep">·</span><a href="mailto:contact@dailytweak.com" data-goatcounter-click="email-contact" data-goatcounter-title="Email contact"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>contact@dailytweak.com</a><br>
+    <span class="lang"><a href="#" data-set="en">English</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">Русский</a></span><span class="sep">·</span><a href="/">DailyTweak</a> © 2026
+  </footer>
+</main>
+<script>
+// Russian for Russian-language browsers, with a manual switch that is remembered.
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-ru]'));
+  els.forEach(function(e){ e.setAttribute('data-en', e.innerHTML); });
+  function set(l){
+    document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('[data-href-en]'),function(x){
+      x.href=x.getAttribute(l==='ru'?'data-href-ru':'data-href-en');
+      x.setAttribute('data-goatcounter-click', l==='ru'?'instagram-russian':'instagram-english');
+      x.setAttribute('data-goatcounter-title', l==='ru'?'Instagram Russian':'Instagram English');
+    });
+    els.forEach(function(e){ e.innerHTML=e.getAttribute(l==='ru'?'data-ru':'data-en'); });
+    [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
+      if(a.getAttribute('data-set')===l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var saved=null; try{ saved=localStorage.getItem('dt-lang'); }catch(e){}
+  var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+  set(saved || (/^(ru|kk|uz|ky|tg|be)/i.test(nav)?'ru':'en'));
+  [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
+    a.addEventListener('click',function(ev){ ev.preventDefault(); var l=a.getAttribute('data-set'); set(l); try{ localStorage.setItem('dt-lang',l); }catch(e){} });
+  });
+})();
+</script>
+</body>
+</html>
