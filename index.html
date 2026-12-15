@@ -175,13 +175,23 @@
   }
   /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
   @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
-  /* Same look as the YouTube and LinkedIn banners: lavender glow behind the wordmark, ruler under the promise */
-  body::before{opacity:.45;}
-  .tagline.promise{font-size:24px; animation:fade .6s .25s ease both;}
+  /* Plain, calm page: no glow, no underline under the promise (an underline reads as a link) */
+  html,body{background:var(--bg) !important; background-image:none !important;}
+  body::before{display:none;}
+  .tile:hover .pill{background:rgba(35,78,222,.16);}
+  .tagline.promise{font-size:24px; background:none; padding-bottom:0; animation:fade .6s .25s ease both;}
+  .tagline.promise::before,.tagline.promise::after{display:none;}
   header{margin-bottom:clamp(36px,6vh,56px);}
   h1{margin-bottom:6px;}
   .tile.app{flex-wrap:wrap;}
-  .shot{flex-basis:100%; width:100%; margin-top:18px; border-radius:14px; box-shadow:0 1px 2px rgba(22,26,35,.06),0 10px 30px rgba(22,26,35,.12); display:block; height:auto;}
+  /* The screenshot sits in a Mac window frame so it reads as a picture of the app, not live buttons */
+  .win{display:block; flex-basis:100%; width:88%; margin:18px auto 0; border-radius:12px; overflow:hidden; background:#E9E8EF; border:1px solid var(--line); box-shadow:0 1px 2px rgba(22,26,35,.05),0 8px 24px rgba(22,26,35,.10); pointer-events:none;}
+  .win::before{content:""; display:block; height:22px; background:
+     radial-gradient(circle at 14px 11px,#FF5F57 4.5px,transparent 5px),
+     radial-gradient(circle at 30px 11px,#FEBC2E 4.5px,transparent 5px),
+     radial-gradient(circle at 46px 11px,#28C840 4.5px,transparent 5px);}
+  .shot{width:100%; display:block; height:auto;}
+  @media (prefers-color-scheme: dark){ .win{background:#2A2C33;} }
 </style>
 </head>
 <body>
@@ -203,10 +213,9 @@
         <small data-ru="Реальная скорость, формат и состояние каждого диска.">The real speed, format and health of every drive.</small>
       </span>
       <span class="get" data-ru="Загрузить">Get</span>
-      <img class="shot" src="drivevitals-shot.png" alt="DriveVitals showing a slow USB 2.0 connection" width="752" height="394">
     </a>
 
-    <div class="tile yt">
+    <a class="tile yt" href="https://www.youtube.com/@DailyTweak" data-goatcounter-click="watch-youtube" data-goatcounter-title="Watch on YouTube">
       <svg class="yticon" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="14" fill="var(--yt)"/><path d="M24 19v22l18-11z" fill="#fff"/></svg>
       <span class="txt">
         <span class="kind">YouTube</span>
@@ -214,9 +223,9 @@
         <small data-ru="Новые видео — с русской озвучкой.">New videos come with Russian audio.</small>
       </span>
       <span class="pills">
-        <a class="pill" href="https://www.youtube.com/@DailyTweak" data-ru="Смотреть" data-goatcounter-click="watch-youtube" data-goatcounter-title="Watch on YouTube">Watch</a>
+        <span class="pill" data-ru="Смотреть">Watch</span>
       </span>
-    </div>
+    </a>
  </div>
 
   <footer>
