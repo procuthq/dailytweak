@@ -175,12 +175,11 @@
   }
   /* Large monitors at normal (1x) resolution: scale the whole page up, like Apple does */
   @media (min-width:1800px) and (min-height:1000px){ main{zoom:1.35;} }
-  /* Plain, calm page: no glow, no underline under the promise (an underline reads as a link) */
-  html,body{background:var(--bg) !important; background-image:none !important;}
-  body::before{display:none;}
+  /* Same system as the YouTube banners: lavender glow, faint blueprint grid, the promise measured by a ruler */
+  body::before{opacity:.55;}
   .tile:hover .pill{background:rgba(35,78,222,.16);}
-  .tagline.promise{font-size:24px; background:none; padding-bottom:0; animation:fade .6s .25s ease both;}
-  .tagline.promise::before,.tagline.promise::after{display:none;}
+  /* the ruler has end ticks and no pointer, so it reads as a measurement, not a link; it draws itself on load */
+  .tagline.promise{font-size:24px; padding-bottom:14px; cursor:default;}
   header{margin-bottom:clamp(36px,6vh,56px);}
   h1{margin-bottom:6px;}
   .tile.app{flex-wrap:wrap;}
