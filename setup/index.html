@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My setup · DailyTweak</title>
-<meta name="description" content="The gear I use to make DailyTweak, with links: Samsung T7 Portable SSD, SmallRig TEC Cooling Fan 5328 and Ulanzi H28 Mini Ball Head.">
+<meta name="description" content="The gear I use to make DailyTweak, with short test videos and links: Samsung T7 Portable SSD, SmallRig TEC Cooling Fan 5328 and Ulanzi H28 Mini Ball Head.">
 <link rel="canonical" href="https://dailytweak.com/setup/">
 <meta name="theme-color" content="#F7F6FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1016" media="(prefers-color-scheme: dark)">
@@ -196,6 +196,53 @@
   .sec + .tiles{margin-top:0;}
   .home{color:inherit; text-decoration:none;}
   .disclose{margin:22px 0 0; text-align:center; font-size:12px; line-height:1.5; color:var(--muted);}
+
+  /* Watch: proof next to each product. One primary action per row (Amazon); the video is a quiet link. */
+  .prod{cursor:default;}
+  .prod:hover{transform:none; box-shadow:var(--shadow);}
+  .poster{position:relative; flex:none; width:64px; height:64px; padding:0; border:0; border-radius:14px; overflow:hidden; cursor:pointer; background:none;}
+  .poster img{width:64px; height:64px; display:block; object-fit:cover; border-radius:14px; transition:transform .25s ease;}
+  .poster:hover img{transform:scale(1.06);}
+  .poster .dur{position:absolute; left:4px; bottom:4px; display:flex; align-items:center; justify-content:center; width:20px; height:20px; padding:0 0 0 2px; border-radius:999px;
+    background:rgba(0,0,0,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; font:600 10.5px/1.3 -apple-system,BlinkMacSystemFont,sans-serif; font-variant-numeric:tabular-nums;}
+  .poster .dur svg{width:7px; height:8px;}
+  .watch{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:0; border:0; background:none; cursor:pointer;
+    color:var(--accent); font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;}
+  .watch svg{width:9px; height:10px;}
+  .watch:hover{text-decoration:underline; text-underline-offset:3px;}
+  .prod .get{text-decoration:none;}
+  button:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  /* The sheet: watch, then buy, without leaving the page. */
+  .scrim{position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:rgba(10,12,18,.42); -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+    opacity:0; pointer-events:none; transition:opacity .25s ease;}
+  .scrim.open{opacity:1; pointer-events:auto;}
+  .sheet{outline:none; width:min(380px,100%); background:var(--tile); border-radius:24px; padding:14px 14px 16px; box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:translateY(16px) scale(.98); transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .scrim.open .sheet{transform:none;}
+  .sheet-head{display:flex; align-items:center; gap:10px; padding:2px 4px 12px;}
+  .sheet-head b{flex:1; font-size:16px; font-weight:600; letter-spacing:-.01em;}
+  .x{flex:none; width:30px; height:30px; border-radius:50%; border:0; cursor:pointer; background:var(--line); color:var(--muted); font-size:15px; line-height:30px;}
+  .player{position:relative; aspect-ratio:9/16; max-height:62vh; margin:0 auto; border-radius:16px; overflow:hidden; background:#000;}
+  .player .bg{position:absolute; inset:-20px; background-size:cover; background-position:center; filter:blur(28px) brightness(.55); transform:scale(1.2);}
+  .player .fg{position:absolute; left:50%; top:44%; width:46%; transform:translate(-50%,-50%); border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.5);}
+  .player .play{position:absolute; left:50%; top:44%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(255,255,255,.92);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .player .play svg{width:20px; height:22px; margin-left:4px;}
+  .player .cap{position:absolute; left:0; right:0; bottom:16px; text-align:center; color:#fff; font:600 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif; text-shadow:0 1px 8px rgba(0,0,0,.6);}
+  .player .yt-frame{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:2;}
+  .player .cap small{display:block; margin-top:4px; font-weight:500; font-size:12px; opacity:.75;}
+  .sheet .buy{display:block; margin-top:14px; padding:12px 0; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-size:16px; font-weight:600; text-decoration:none;}
+  .sheet .fine{margin:10px 4px 0; text-align:center; font-size:11.5px; line-height:1.4; color:var(--muted);}
+  @media (max-width:520px){
+    .scrim{align-items:flex-end; padding:0;}
+    .sheet{width:100%; border-radius:24px 24px 0 0; padding:10px 16px calc(18px + env(safe-area-inset-bottom));}
+    .sheet::before{content:""; display:block; width:36px; height:5px; margin:0 auto 10px; border-radius:3px; background:var(--line);}
+    .scrim .sheet{transform:translateY(100%);} .scrim.open .sheet{transform:none;}
+    .player{max-height:58vh;}
+  }
+  @media (prefers-reduced-motion: reduce){ .scrim,.sheet{transition:none;} }
 </style>
 </head>
 <body>
@@ -213,34 +260,37 @@
 
   <h3 class="sec" data-ru="Хранение данных">Storage</h3>
   <div class="tiles">
-    <a class="tile prod" href="https://amzn.to/3VzdAQn" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-samsung-t7" data-goatcounter-title="Setup: Samsung T7 Portable SSD 2TB">
-      <img src="/setup/samsung-t7.jpg?v=3" alt="" width="64" height="64">
+    <div class="tile prod">
+      <button class="poster" data-open="t7" data-goatcounter-click="setup-watch-t7" aria-label="Watch the test: Samsung T7 Portable SSD 2TB"><img src="/setup/samsung-t7.jpg?v=3" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
       <span class="txt">
         <b>Samsung T7 Portable SSD 2TB</b>
         <small data-ru="985 МБ/с на чтение в моих тестах.">985 MB/s read in my tests.</small>
+        <button class="watch" data-open="t7" data-goatcounter-click="setup-watch-t7"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg><span data-ru="Смотреть тест">Watch the test</span></button>
       </span>
-      <span class="get" data-ru="Открыть на Amazon">View on Amazon</span>
-    </a>
+      <a class="get" href="https://amzn.to/3VzdAQn" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-samsung-t7" data-goatcounter-title="Setup: Samsung T7 Portable SSD 2TB" data-ru="Открыть на Amazon">View on Amazon</a>
+    </div>
   </div>
 
   <h3 class="sec" data-ru="Для камеры и телефона">Camera &amp; phone</h3>
   <div class="tiles">
-    <a class="tile prod" href="https://link.amazon/B0dodHqQD" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-smallrig-5328" data-goatcounter-title="Setup: SmallRig TEC Cooling Fan 5328">
-      <img src="/setup/smallrig-5328.jpg?v=1" alt="" width="64" height="64">
+    <div class="tile prod">
+      <button class="poster" data-open="5328" data-goatcounter-click="setup-watch-5328" aria-label="Watch the test: SmallRig TEC Cooling Fan 5328"><img src="/setup/smallrig-5328.jpg?v=1" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
       <span class="txt">
         <b>SmallRig TEC Cooling Fan 5328</b>
-        <small data-ru="Кулер для камеры с аккумулятором. 29 → 20 °C за 20 секунд на его дисплее.">Camera cooler with a built-in battery. 29 to 20°C in 20 seconds on its own display.</small>
+        <small data-ru="Кулер для камеры с аккумулятором. 29 → 20 °C за 20 секунд на его дисплее.">Camera cooler with a built-in battery. 29 to 20°C in 20 seconds on its own display.</small>
+        <button class="watch" data-open="5328" data-goatcounter-click="setup-watch-5328"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg><span data-ru="Смотреть тест">Watch the test</span></button>
       </span>
-      <span class="get" data-ru="Открыть на Amazon">View on Amazon</span>
-    </a>
-    <a class="tile prod" href="https://amzn.to/3TpvEfj" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-ulanzi-h28" data-goatcounter-title="Setup: Ulanzi H28 Mini Ball Head">
-      <img src="/setup/ulanzi-h28.jpg?v=1" alt="" width="64" height="64">
+      <a class="get" href="https://link.amazon/B0dodHqQD" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-smallrig-5328" data-goatcounter-title="Setup: SmallRig TEC Cooling Fan 5328" data-ru="Открыть на Amazon">View on Amazon</a>
+    </div>
+    <div class="tile prod">
+      <button class="poster" data-open="h28" data-goatcounter-click="setup-watch-h28" aria-label="Watch the test: Ulanzi H28 Mini Ball Head"><img src="/setup/ulanzi-h28.jpg?v=1" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
       <span class="txt">
         <b>Ulanzi H28 Mini Ball Head</b>
         <small data-ru="Маленькая металлическая шаровая голова, держит 2,5 кг. Двойной башмак в комплекте.">Tiny, all metal, holds 2.5 kg. Dual hot shoe mount included.</small>
+        <button class="watch" data-open="h28" data-goatcounter-click="setup-watch-h28"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg><span data-ru="Смотреть тест">Watch the test</span></button>
       </span>
-      <span class="get" data-ru="Открыть на Amazon">View on Amazon</span>
-    </a>
+      <a class="get" href="https://amzn.to/3TpvEfj" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-ulanzi-h28" data-goatcounter-title="Setup: Ulanzi H28 Mini Ball Head" data-ru="Открыть на Amazon">View on Amazon</a>
+    </div>
   </div>
 
   <p class="disclose" data-ru="Ссылки партнёрские: как участник программы Amazon Associates я получаю доход с покупок по ним, для вас цена не меняется.">Links are affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
@@ -273,6 +323,48 @@
   [].forEach.call(document.querySelectorAll('[data-set]'),function(a){
     a.addEventListener('click',function(ev){ ev.preventDefault(); var l=a.getAttribute('data-set'); set(l); try{ localStorage.setItem('dt-lang',l); }catch(e){} });
   });
+})();
+</script>
+
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head"><b id="sheet-title">SmallRig TEC Cooling Fan 5328</b><button class="x" id="close" aria-label="Close">✕</button></div>
+    <div class="player" id="player">
+      <div class="bg" id="pbg"></div>
+      <img class="fg" id="pfg" src="" alt="">
+      <span class="play" id="pplay"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z" fill="#111"/></svg></span>
+      <span class="cap"><span id="pcap"></span></span>
+    </div>
+    <a class="buy" id="buy" href="#" rel="sponsored noopener" target="_blank" data-ru="Открыть на Amazon">View on Amazon</a>
+    <p class="fine" data-ru="Партнёрская ссылка: для вас цена не меняется.">Affiliate link, at no extra cost to you.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var data={
+    "t7":{name:"Samsung T7 Portable SSD 2TB", img:"/setup/samsung-t7.jpg?v=3", buy:"https://amzn.to/3VzdAQn", yt:{en:"qyw1gxkgklU", ru:"1XcXH3SHda8"}, cap:{en:"985 MB/s read in my tests", ru:"985 МБ/с на чтение в моих тестах"}},
+    "5328":{name:"SmallRig TEC Cooling Fan 5328", img:"/setup/smallrig-5328.jpg?v=1", buy:"https://link.amazon/B0dodHqQD", yt:{en:"ZalTDSODVhg", ru:"DvpPbYYFNF4"}, cap:{en:"29 → 20°C in 20 seconds", ru:"29 → 20 °C за 20 секунд"}},
+    "h28":{name:"Ulanzi H28 Mini Ball Head", img:"/setup/ulanzi-h28.jpg?v=1", buy:"https://amzn.to/3TpvEfj", yt:{en:"5Q9Sz51ADXU", ru:"ZWUcoZM6rz4"}, cap:{en:"Tiny, all metal, holds 2.5 kg", ru:"Маленькая, металлическая, держит 2,5 кг"}}
+  };
+  var scrim=document.getElementById('scrim'), player=document.getElementById('player'), last=null;
+  function open(id,from){ var d=data[id]; last=from;
+    document.getElementById('sheet-title').textContent=d.name;
+    document.getElementById('pbg').style.backgroundImage='url('+d.img+')';
+    document.getElementById('pfg').src=d.img;
+    document.getElementById('buy').href=d.buy;
+    var l=document.documentElement.lang==='ru'?'ru':'en';
+    document.getElementById('pcap').textContent=d.cap[l];
+    // The YouTube player loads only now, on the tap, so the page itself stays light.
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+d.yt[l]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.title=d.name; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    f.className='yt-frame'; player.appendChild(f);
+    scrim.classList.add('open'); scrim.setAttribute('aria-hidden','false'); document.querySelector('.sheet').focus({preventScroll:true}); }
+  function close(){ var f=player.querySelector('iframe'); if(f) f.remove(); scrim.classList.remove('open'); scrim.setAttribute('aria-hidden','true'); if(last) last.focus(); }
+  [].forEach.call(document.querySelectorAll('[data-open]'),function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-open'),b); }); });
+  document.getElementById('close').addEventListener('click',close);
+  scrim.addEventListener('click',function(e){ if(e.target===scrim) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
