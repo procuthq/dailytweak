@@ -230,7 +230,7 @@
   .player .play{position:absolute; left:50%; top:44%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(255,255,255,.92);
     display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.35);}
   .player .play svg{width:20px; height:22px; margin-left:4px;}
-  .player .cap{position:absolute; left:0; right:0; bottom:16px; text-align:center; color:#fff; font:600 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif; text-shadow:0 1px 8px rgba(0,0,0,.6);}
+  .sheet .cap{margin:12px 4px 0; text-align:center; font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; color:var(--ink);}
   .player .yt-frame{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:2;}
   .player .cap small{display:block; margin-top:4px; font-weight:500; font-size:12px; opacity:.75;}
   .sheet .buy{display:block; margin-top:14px; padding:12px 0; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-size:16px; font-weight:600; text-decoration:none;}
@@ -261,7 +261,7 @@
   <h3 class="sec" data-ru="Хранение данных">Storage</h3>
   <div class="tiles">
     <div class="tile prod">
-      <button class="poster" data-open="t7" data-goatcounter-click="setup-watch-t7" aria-label="Watch the test: Samsung T7 Portable SSD 2TB"><img src="/setup/samsung-t7.jpg?v=3" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
+      <button class="poster" data-open="t7" data-goatcounter-click="setup-watch-t7" aria-label="Watch the test: Samsung T7 Portable SSD 2TB"><img src="/setup/samsung-t7.jpg?v=3" alt="" width="64" height="64"></button>
       <span class="txt">
         <b>Samsung T7 Portable SSD 2TB</b>
         <small data-ru="985 МБ/с на чтение в моих тестах.">985 MB/s read in my tests.</small>
@@ -274,7 +274,7 @@
   <h3 class="sec" data-ru="Для камеры и телефона">Camera &amp; phone</h3>
   <div class="tiles">
     <div class="tile prod">
-      <button class="poster" data-open="5328" data-goatcounter-click="setup-watch-5328" aria-label="Watch the test: SmallRig TEC Cooling Fan 5328"><img src="/setup/smallrig-5328.jpg?v=1" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
+      <button class="poster" data-open="5328" data-goatcounter-click="setup-watch-5328" aria-label="Watch the test: SmallRig TEC Cooling Fan 5328"><img src="/setup/smallrig-5328.jpg?v=1" alt="" width="64" height="64"></button>
       <span class="txt">
         <b>SmallRig TEC Cooling Fan 5328</b>
         <small data-ru="Кулер для камеры с аккумулятором. 29 → 20 °C за 20 секунд на его дисплее.">Camera cooler with a built-in battery. 29 to 20°C in 20 seconds on its own display.</small>
@@ -283,7 +283,7 @@
       <a class="get" href="https://link.amazon/B0dodHqQD" rel="sponsored noopener" target="_blank" data-goatcounter-click="setup-smallrig-5328" data-goatcounter-title="Setup: SmallRig TEC Cooling Fan 5328" data-ru="Открыть на Amazon">View on Amazon</a>
     </div>
     <div class="tile prod">
-      <button class="poster" data-open="h28" data-goatcounter-click="setup-watch-h28" aria-label="Watch the test: Ulanzi H28 Mini Ball Head"><img src="/setup/ulanzi-h28.jpg?v=1" alt="" width="64" height="64"><span class="dur"><svg viewBox="0 0 7 8" aria-hidden="true"><path d="M0 0l7 4-7 4z" fill="currentColor"/></svg></span></button>
+      <button class="poster" data-open="h28" data-goatcounter-click="setup-watch-h28" aria-label="Watch the test: Ulanzi H28 Mini Ball Head"><img src="/setup/ulanzi-h28.jpg?v=1" alt="" width="64" height="64"></button>
       <span class="txt">
         <b>Ulanzi H28 Mini Ball Head</b>
         <small data-ru="Маленькая металлическая шаровая голова, держит 2,5 кг. Двойной башмак в комплекте.">Tiny, all metal, holds 2.5 kg. Dual hot shoe mount included.</small>
@@ -300,6 +300,19 @@
     <span class="lang"><a href="#" data-set="en">English</a><span class="sep">|</span><a href="#" data-set="ru" lang="ru">Русский</a></span><span class="sep">·</span><a href="/">DailyTweak</a> © 2026
   </footer>
 </main>
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head"><b id="sheet-title">SmallRig TEC Cooling Fan 5328</b><button class="x" id="close" aria-label="Close">✕</button></div>
+    <div class="player" id="player">
+      <div class="bg" id="pbg"></div>
+      <img class="fg" id="pfg" src="" alt="">
+      <span class="play" id="pplay"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z" fill="#111"/></svg></span>
+    </div>
+    <p class="cap" id="pcap"></p>
+    <a class="buy" id="buy" href="#" data-goatcounter-click="setup-buy-from-video" rel="sponsored noopener" target="_blank" data-ru="Открыть на Amazon">View on Amazon</a>
+    <p class="fine" data-ru="Партнёрская ссылка: для вас цена не меняется.">Affiliate link, at no extra cost to you.</p>
+  </div>
+</div>
 <script>
 // Russian for Russian-language browsers, with a manual switch that is remembered.
 (function(){
@@ -326,19 +339,7 @@
 })();
 </script>
 
-<div class="scrim" id="scrim" aria-hidden="true">
-  <div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-head"><b id="sheet-title">SmallRig TEC Cooling Fan 5328</b><button class="x" id="close" aria-label="Close">✕</button></div>
-    <div class="player" id="player">
-      <div class="bg" id="pbg"></div>
-      <img class="fg" id="pfg" src="" alt="">
-      <span class="play" id="pplay"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z" fill="#111"/></svg></span>
-      <span class="cap"><span id="pcap"></span></span>
-    </div>
-    <a class="buy" id="buy" href="#" rel="sponsored noopener" target="_blank" data-ru="Открыть на Amazon">View on Amazon</a>
-    <p class="fine" data-ru="Партнёрская ссылка: для вас цена не меняется.">Affiliate link, at no extra cost to you.</p>
-  </div>
-</div>
+
 <script>
 (function(){
   var data={
@@ -351,7 +352,9 @@
     document.getElementById('sheet-title').textContent=d.name;
     document.getElementById('pbg').style.backgroundImage='url('+d.img+')';
     document.getElementById('pfg').src=d.img;
-    document.getElementById('buy').href=d.buy;
+    var buy=document.getElementById('buy'); buy.href=d.buy;
+    buy.setAttribute('data-goatcounter-click','setup-buy-from-video-'+id);
+    buy.setAttribute('data-goatcounter-title','Setup (from video): '+d.name);
     var l=document.documentElement.lang==='ru'?'ru':'en';
     document.getElementById('pcap').textContent=d.cap[l];
     // The YouTube player loads only now, on the tap, so the page itself stays light.
@@ -364,7 +367,16 @@
   [].forEach.call(document.querySelectorAll('[data-open]'),function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-open'),b); }); });
   document.getElementById('close').addEventListener('click',close);
   scrim.addEventListener('click',function(e){ if(e.target===scrim) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  document.addEventListener('keydown',function(e){
+    if(!scrim.classList.contains('open')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key==='Tab'){
+      var f=[].slice.call(scrim.querySelectorAll('button, a[href], iframe'));
+      var first=f[0], last2=f[f.length-1];
+      if(e.shiftKey && (document.activeElement===first || document.activeElement===scrim.querySelector('.sheet'))){ e.preventDefault(); last2.focus(); }
+      else if(!e.shiftKey && document.activeElement===last2){ e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 </script>
 </body>
